@@ -1,0 +1,9 @@
+{
+  "checked": "2026-12-22",
+  "models": [
+    {"provider":"OpenAI","id":"gpt-5-mini","name":"GPT-5 mini","input":0.25,"output":2,"source":"https://developers.openai.com/api/docs/models/gpt-5-mini"},
+    {"provider":"Anthropic","id":"claude-haiku-4-5-20251001","name":"Claude Haiku 4.5","input":1,"output":5,"source":"https://platform.claude.com/docs/en/models/haiku-4-5/overview"},
+    {"provider":"Gemini","id":"gemini-3.1-flash-lite","name":"Gemini 3.1 Flash-Lite","input":0.25,"output":1.5,"source":"https://ai.google.dev/gemini-api/docs/pricing"},
+    {"provider":"Ollama","id":"llama3.2:1b","name":"Llama 3.2 1B","input":0,"output":0,"source":"https://ollama.com/library/llama3.2"}
+  ]
+}
