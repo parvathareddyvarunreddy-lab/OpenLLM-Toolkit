@@ -1,0 +1,7 @@
+*
+!app.py
+!providers.py
+!models.json
+!requirements.txt
+!web/
+!web/*

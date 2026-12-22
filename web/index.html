@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenLLM Toolkit</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head><body>
+<header><div class="wrap row">
+<strong class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6554e8"/><path d="M7 19l6-7m-6 7 6 6m16-8-6 7m6-7-6-6m-3-3-4 20" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>OpenLLM <span>Toolkit</span></strong>
+<div class="row"><select id="mode" aria-label="Run mode"><option value="demo">Offline demo</option><option value="live">Live APIs</option></select><button id="theme" aria-label="Switch color theme">◐</button></div>
+</div><nav class="wrap" aria-label="Toolkit"></nav></header>
+<main class="wrap">
+<p id="notice" role="alert"></p>
+<section data-title="Cost calculator">
+<h1>Cost calculator</h1><p>Plan a workload and compare standard text prices across models.</p>
+<div class="grid">
+<article><h2>Workload</h2>
+<label>Model<select id="model"></select></label>
+<div class="pair"><label>Input tokens / call<input id="tin" type="number" min="0" max="10000000" value="1500"></label>
+<label>Output tokens / call<input id="tout" type="number" min="0" max="10000000" value="500"></label></div>
+<label>Calls per month<input id="calls" type="number" min="1" max="1000000000" value="10000"></label></article>
+<article class="hero"><small>ESTIMATED MONTHLY COST</small><output id="total"></output>
+<div id="unit"></div><hr><div class="row"><div>Input<b id="inCost"></b></div><div>Output<b id="outCost"></b></div><div>Total tokens<b id="volume"></b></div></div></article>
+</div>
+<article><h2>Model comparison</h2><p id="stamp"></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Monthly</th><th>Rates</th></tr></thead><tbody id="rates"></tbody></table></div>
+<p>USD estimates exclude discounts, caching, tools, taxes and hardware. Ollama assumes local inference. Check provider limits before purchasing.</p></article>
+</section>
+<section hidden data-title="Token estimator"><h1>Token estimator</h1><p>Rough English text estimate using one token per four UTF-8 bytes. Code and other languages can differ considerably.</p>
+<article><label>Text<textarea id="sample" rows="8" placeholder="Paste your text here"></textarea></label>
+<h2 id="estimate" aria-live="polite"></h2><button class="primary" id="use">Use as calculator input →</button></article></section>
+<section hidden data-title="Playground"><h1>Prompt playground</h1><p id="explain"></p>
+<article><div class="pair"><label>Model A<select id="a"></select></label><label>Model B<select id="b"><option value="">No comparison</option></select></label></div>
+<label>Prompt A<textarea rows="4" id="prompt" maxlength="16000">Summarize how solar panels generate electricity in one sentence.</textarea></label>
+<label id="second">Prompt B (leave blank to reuse A)<textarea rows="3" id="alternate" maxlength="16000"></textarea></label>
+<div class="row controls"><label>Runs per model<select id="repeat"><option>1</option><option>3</option><option>5</option></select></label><button class="primary" id="run">Run</button></div>
+<p id="progress" role="status"></p></article>
+<div id="results" class="pair"></div></section>
+<section hidden data-title="JSON validator"><h1>JSON validator</h1><p>Check syntax and format a response locally. Duplicate keys and number precision follow browser JSON rules.</p>
+<article><label>Response<textarea rows="10" id="json" spellcheck="false">{"status":"ok","items":[1,2,3]}</textarea></label><button class="primary" id="validate">Validate &amp; format</button><p id="valid" role="status"></p><pre id="formatted"></pre></article></section>
+<section hidden data-title="Usage"><h1>Local usage</h1><p id="scope"></p>
+<article><h2 id="summary"></h2><div class="scroll"><table><thead><tr><th>Model</th><th>Calls</th><th>Tokens</th><th>Mean ms</th><th>Est. USD</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p>Last 1,000 successful calls across both modes in this browser. Prompts and responses are excluded.</p>
+<button id="export">Export JSON</button> <button id="clear">Clear both modes</button></article></section>
+<footer>OpenLLM Toolkit · Local workspace</footer>
+</main></body></html>
